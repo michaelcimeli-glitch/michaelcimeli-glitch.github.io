@@ -111,9 +111,18 @@
         }
 
         .project-card h3 {
-            color: var(--text-color);
             margin-top: 0;
+        }
+
+        .project-card h3 a {
+            color: var(--accent-color);
+            text-decoration: none;
             transition: color 0.3s ease;
+        }
+
+        .project-card h3 a:hover {
+            text-decoration: underline !important;
+            color: var(--accent-hover);
         }
 
         .project-card p {
@@ -166,8 +175,9 @@
             background-color: var(--accent-hover);
         }
 
-        .project-card h3 a:hover {
-            text-decoration: underline !important;
+        /* Giscus Comment Wrapper Margin */
+        .comment-section-wrapper {
+            margin-top: 50px;
         }
 
         /* DESKTOP RESPONSIVE BREAKPOINT */
@@ -215,13 +225,13 @@
             <div class="projects-grid">
                 
                 <div class="project-card">
-                    <h3><a href="https://google.com" target="_blank" style="color: var(--accent-color); text-decoration: none; transition: color 0.3s ease;">Project One</a></h3>
-                    <p>A sleek, modern 3-page static website built for a local client to increase their online presence.</p>
+                    <h3><a href="https://github.com/michaelcimeli-glitch" target="_blank">RPG Build & Stat Calculator</a></h3>
+                    <p>A mobile-optimized dynamic web application that processes progression loops, game equipment stats, and character build data with a highly responsive, fluid UI.</p>
                 </div>
 
                 <div class="project-card">
-                    <h3>Project Two</h3>
-                    <p>The next responsive web application project is currently under construction. Stay tuned!</p>
+                    <h3><a href="https://github.com/michaelcimeli-glitch" target="_blank">Automated Game Server Manager</a></h3>
+                    <p>A backend configuration suite and directory manager designed to deploy dedicated servers, integrate custom gameplay mods, and automate directory clearing post-patch.</p>
                 </div>
 
             </div>
@@ -231,21 +241,38 @@
             <h2>Get In Touch</h2>
             <p>Looking for a modern website for your small business? Let's connect!</p>
             <a href="mailto:michaelcimeli@gmail.com" class="btn">Email Me</a>
-            <a href="https://github.com" target="_blank" class="btn">My GitHub</a>
+            <a href="https://github.com/michaelcimeli-glitch" target="_blank" class="btn">My GitHub</a>
+        </section>
+
+        <section class="comment-section-wrapper">
+            <h2>Public Message Board</h2>
+            <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 20px;">Leave your thoughts, project requests, or feedback below!</p>
+            <script src="https://giscus.app/client.js"
+                data-repo="michaelcimeli-glitch/michaelcimeli-glitch.github.io"
+                data-repo-id="R_kgDOOcWmgA"
+                data-category="Announcements"
+                data-category-id="DIC_kwDOOcWmgM4Cny6W"
+                data-mapping="pathname"
+                data-strict="0"
+                data-reactions-enabled="1"
+                data-emit-metadata="0"
+                data-input-position="top"
+                data-theme="dark_dimmed"
+                data-lang="en"
+                crossorigin="anonymous"
+                async>
+            </script>
         </section>
 
     </div>
 
     <script>
         function toggleTheme() {
-            // Targets the base <html> root element
             const root = document.documentElement;
             const btn = document.getElementById('toggle-btn');
             
-            // Toggles the class .light-mode on or off
             root.classList.toggle('light-mode');
             
-            // Updates button text dynamically based on the current mode
             if (root.classList.contains('light-mode')) {
                 btn.textContent = "🌙 Dark Mode";
             } else {
